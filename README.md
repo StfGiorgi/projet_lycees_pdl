@@ -17,6 +17,7 @@ Seules les variables utiles à l'étude ont été conservées.
 
 ## Données IPS
 Colonnes conservées :
+rentree_scolaire : pour l'année scolaire demandée
 uai : identifiant unique de l'établissement
 nom_de_l_etablissement
 secteur (public ou privé sous contrat)
@@ -24,6 +25,7 @@ ips_etab : indice de position sociale moyen des élèves
 
 ## Données de résultats
 Colonnes conservées :
+annee = pour l'année civile de calcul
 uai : identifiant unique de l'établissement
 taux_reu_total : taux de réussite au baccalauréat
 taux_men_total : taux de mentions au baccalauréat
