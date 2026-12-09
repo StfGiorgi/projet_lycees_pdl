@@ -29,6 +29,7 @@ ips = ips[
     [
         "uai",
         "nom_de_l_etablissement",
+        "rentree_scolaire",
         "secteur",
         "ips_voie_gt",
     ]
@@ -38,6 +39,7 @@ ips = ips[
 resultats = resultats[
     [
         "uai",
+        "annee",
         "taux_reu_total",
         "taux_men_total",
         "va_reu_total",
