@@ -1,8 +1,12 @@
 import pandas as pd
 
-ips = pd.read_csv("ips.csv", dtype={"uai": str, "ips_voie_gt": float})
+ips = pd.read_csv(
+    "ips_lycees_pays_de_la_loire.csv", sep=";", dtype={"uai": str, "ips_voie_gt": float}
+)
+
 resultats = pd.read_csv(
-    "resultats.csv",
+    "resultats_lycees_pays_de_la_loire.csv",
+    sep=";",
     dtype={
         "uai": str,
         "taux_reu_total": float,
@@ -11,5 +15,3 @@ resultats = pd.read_csv(
         "va_men_total": float,
     },
 )
-print(ips.shape)
-print(resultats.shape)
