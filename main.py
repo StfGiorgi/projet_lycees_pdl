@@ -71,7 +71,7 @@ print(round(correlation, 3))
 
 import matplotlib.pyplot as plt
 
-couleurs = {"public": "blue", "privé sous contrat": "red"}
+couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
 
 for secteur in synthese["secteur"].unique():
     donnees = synthese[synthese["secteur"] == secteur]
@@ -87,47 +87,29 @@ plt.title("IPS et taux de mentions")
 plt.xlabel("IPS")
 plt.ylabel("Taux de mentions (%)")
 plt.legend()
-plt.show()
+plt.savefig("figures/nuage-ips-mentions.png")
+# plt.show()
 
-print(stats_secteur.round(2))
-print(round(correlation, 3))
 
 # Tranches d'IPS
 bornes = [0, 110, 125, 140, 200]
 
-synthese["tranche_ips"] = pd.cut(synthese["ips_voie_gt"], bins=bornes)
+# 2. Taux de mentions moyen par tranche d'IPS et par secteur
+bornes = [0, 110, 125, 140, 200]
+noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+synthese["tranche"] = pd.cut(synthese["ips_voie_gt"], bins=bornes, labels=noms)
 
-stats_tranches = synthese.groupby(["tranche_ips", "secteur"], observed=True).agg(
-    taux_mentions_moyen=("taux_men_total", "mean"), effectif=("uai", "count")
-)
+moyennes = synthese.groupby(["tranche", "secteur"], observed=False)[
+    "taux_men_total"
+].mean()
+tableau = moyennes.unstack()
+print(tableau.round(1))
+print(synthese.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
-print(stats_tranches.round(1))
-
-import matplotlib.pyplot as plt
-
-graphique = (
-    synthese.groupby(["tranche_ips", "secteur"], observed=True)
-    .agg(taux_mentions_moyen=("taux_men_total", "mean"), effectif=("uai", "count"))
-    .reset_index()
-)
-
-pivot = graphique.pivot(
-    index="tranche_ips", columns="secteur", values="taux_mentions_moyen"
-)
-
-ax = pivot.plot(kind="bar", figsize=(8, 5))
-
-for i, (_, ligne) in enumerate(graphique.iterrows()):
-    ax.text(
-        i // 2 + (-0.12 if ligne["secteur"] == "public" else 0.12),
-        ligne["taux_mentions_moyen"] + 1,
-        f"n={ligne['effectif']}",
-        ha="center",
-    )
-
-plt.title("Taux de mentions moyen par tranche d'IPS")
+tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
 plt.xlabel("Tranche d'IPS")
-plt.ylabel("Taux de mentions moyen (%)")
-plt.legend(title="Secteur")
-plt.tight_layout()
+plt.ylabel("Taux de mentions moyen, en %")
+plt.title("Taux de mentions moyen par tranche d'IPS")
+plt.xticks(rotation=0)
+plt.savefig("figures/tranches-ips.png")
 plt.show()
