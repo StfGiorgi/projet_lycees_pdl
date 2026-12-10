@@ -105,9 +105,61 @@ print(tableau.round(1))
 print(synthese.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
 tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+
+############################################################
+# Ajouter les effectifs dans le graphique (public)
+############################################################
+
+FONTSIZE_EFFECTIFS = 8
+ECART_RECTANGLE_EFFECTIF = 2
+COLOR_EFFECTIFS = "black"
+DECALAGE_EFFECTIFS_PRIVES = 0.25
+
+
+ips_moyens_publics = tableau["public"].tolist()
+effectifs_public = (
+    synthese.groupby(["tranche", "secteur"], observed=False)
+    .size()
+    .unstack()["public"]
+    .tolist()
+)
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_publics, effectifs_public):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur, ips_moyen + ECART_RECTANGLE_EFFECTIF),
+        fontsize=FONTSIZE_EFFECTIFS,
+        color=COLOR_EFFECTIFS,
+    )
+    compteur += 1  # noqa: SIM113
+
+############################################################
+# Ajouter les effectifs dans le graphique (prive)
+############################################################
+ips_moyens_prives = tableau["privé sous contrat"].tolist()
+effectifs_prives = (
+    synthese.groupby(["tranche", "secteur"], observed=False)
+    .size()
+    .unstack()["privé sous contrat"]
+    .tolist()
+)
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_prives, effectifs_prives):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur - DECALAGE_EFFECTIFS_PRIVES, ips_moyen + ECART_RECTANGLE_EFFECTIF),
+        fontsize=FONTSIZE_EFFECTIFS,
+        color=COLOR_EFFECTIFS,
+    )
+    compteur += 1  # noqa: SIM113
+
 plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
 plt.title("Taux de mentions moyen par tranche d'IPS")
 plt.xticks(rotation=0)
 plt.savefig("figures/tranches-ips.png")
 plt.show()
+
+print(tableau.round(1).fillna("Néant").to_markdown())

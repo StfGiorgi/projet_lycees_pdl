@@ -1,56 +1,99 @@
-# Analyse des résultats des lycées en Pays de la Loire
-## Objectif du projet
-L'objectif de ce projet est d'étudier l'existence d'éventuelles différences entre les lycées publics et les lycées privés sous contrat de la région Pays de la Loire.
+# Analyse de l'IPS et des résultats au baccalauréat des lycées en Pays de la Loire
+## Question étudiée
 
-Pour cela, deux jeux de données issus du ministère de l'Éducation nationale sont exploités :
+Existe-t-il des différences entre les lycées publics et les lycées privés sous contrat concernant l'IPS, le taux de mentions au baccalauréat et la valeur ajoutée des mentions en Pays de la Loire ?
 
-les indicateurs de position sociale (IPS) des lycées ;
-les indicateurs de résultats des lycées (taux de réussite, taux de mentions et valeur ajoutée).
-L'analyse vise à répondre à la question suivante :
+## Données utilisées
+- Jeu de données IPS
+*Source : Ministère de l'Éducation nationale*
 
-Les lycées privés obtiennent-ils de meilleurs résultats que les lycées publics, et dans quelle mesure ces résultats peuvent-ils être expliqués par le profil social des élèves ?
+Région : Pays de la Loire
+Année scolaire : 2024-2025
+Variables utilisées :
+uai,
+secteur,
+ips_voie_gt.
 
+- Jeu de données Résultats des lycées
+*Source : Ministère de l'Éducation nationale*
+
+Session du baccalauréat : 2025
+Variables utilisées :
+uai,
+taux_men_total,
+va_men_total.
+
+*C:\projet_lycees_pdl\data\ips.csv*
+
+*C:\projet_lycees_pdl\data\resultats.csv*
+
+
+## Installation
+```bash
+pip install -r requirements.txt
+```
+## Lancement
+```bash
+python main.py
+```
 ## Préparation des données
-Les fichiers d'origine ont été filtrés afin de ne conserver que les établissements de la région Pays de la Loire.
+1. Filtrage des années
+```bash
+ips = ips[ips["rentree_scolaire"] == "2024-2025"]
+resultats = resultats[resultats["annee"] == 2025]
+```
+2. Jointure des fichiers
+```bash
+synthese = pd.merge(ips, resultats, on="uai", how="inner")
+```
+3. Valeurs manquantes
 
-Seules les variables utiles à l'étude ont été conservées.
+| Variable | Valeurs manquantes |
+|---------------|----------------------:|
+| ips_voie_gt | 53 |
+| va_men_total | 3 |
 
-## Données IPS
-Colonnes conservées :
-rentree_scolaire : pour l'année scolaire demandée
-uai : identifiant unique de l'établissement
-nom_de_l_etablissement
-secteur (public ou privé sous contrat)
-ips_etab : indice de position sociale moyen des élèves
+Les lignes présentant des valeurs manquantes ont été supprimées avant les calculs
 
-## Données de résultats
-Colonnes conservées :
-annee = pour l'année civile de calcul
-uai : identifiant unique de l'établissement
-taux_reu_total : taux de réussite au baccalauréat
-taux_men_total : taux de mentions au baccalauréat
-va_reu_total : valeur ajoutée du taux de réussite
-va_men_total : valeur ajoutée du taux de mentions
+## Effectifs
 
-## Méthodologie
-Importation et nettoyage des données.
-Sélection des colonnes nécessaires à l'étude.
-Jointure des deux jeux de données à l'aide de la clé uai.
-Comparaison des lycées publics et privés :
-IPS moyen ;
-taux de réussite moyen ;
-taux de mentions moyen ;
-valeur ajoutée moyenne.
-Réalisation de graphiques et calculs statistiques afin d'identifier d'éventuelles différences entre les deux secteurs.
+| Étape | Nombre de Lycées |
+|---------------|----------------------:|
+| Après jointure | 132 |
+| Après suppression des valeurs manquantes | 129 |
 
-Technologies utilisées
-Python
-Pandas
-Matplotlib (visualisations)
-VS Code
-## Résultat attendu
-Ce projet doit permettre de déterminer :
+## Résultats par secteur
 
-si les lycées privés présentent de meilleurs résultats que les lycées publics ;
-si ces écarts restent présents après prise en compte du profil social des élèves via l'IPS ;
-quels indicateurs sont les plus liés à la réussite scolaire dans la région Pays de la Loire.
+| Secteur | Effectif | Taux de mentions moyen (%) | IPS moyen | Valeur ajoutée moyenne |
+|---------|---------:|---------------------------:|----------:|-----------------------:|
+| Public | 69 | 61.07 | 115.40 | -4.06 |
+| Privé sous contrat | 60 | 72.98 | 126.09 | -1.67 |
+
+## Corrélation entre l'IPS et le taux de mentions
+```bash
+correlation = synthese["ips_voie_gt"].corr(
+    synthese["taux_men_total"])
+```
+Résultat :
+| Indicateur | Valeur |
+|------------|-------:|
+| Corrélation IPS / taux de mentions | 0,675 |
+
+## Taux de mentions moyen par tranche d'IPS
+| tranche      |   privé sous contrat |   public |
+|:-------------|---------------------:|---------:|
+| moins de 110 |                 52.7 |     54.2 |
+| 110 à 125    |                 72   |     62.3 |
+| 125 à 140    |                 74.5 |     69.4 |
+| plus de 140  |                 81.5 |     85   |
+*Effectifs faibles à signaler pour certaines tranches d'IPS lorsque le nombre de lycées est réduit.*
+## Effectifs
+| tranche      |   privé sous contrat |   public |
+|:-------------|---------------------:|---------:|
+| moins de 110 |                    3 |       22 |
+| 110 à 125    |                   27 |       36 |
+| 125 à 140    |                   24 |       10 |
+| plus de 140  |                    6 |        1 |
+
+## Restitution
+En Pays de la Loire, pour les 129 lycées généraux et technologiques de la rentrée 2024‑2025 et de la session 2025 du baccalauréat, les lycées privés sous contrat présentent un IPS moyen de 126,1 contre 115,4 dans le public et un taux moyen de mentions de 73,0 % contre 61,1 % ; à IPS comparable, les écarts de taux de mentions varient selon les tranches d'IPS et sont compris entre -3,5 et +9,7 points, tandis que la valeur ajoutée moyenne est de -1,7 point dans le privé contre -4,1 points dans le public.
