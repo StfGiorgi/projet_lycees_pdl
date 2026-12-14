@@ -7,7 +7,7 @@ Existe-t-il des différences entre les lycées publics et les lycées privés so
 - Jeu de données IPS
 *Source : Ministère de l'Éducation nationale*
 
-Région : Pays de la Loire\
+__Région : Pays de la Loire__\
 Année scolaire : 2024-2025\
 Variables utilisées :\
 uai,\
@@ -59,6 +59,7 @@ Les lignes présentant des valeurs manquantes ont été supprimées avant les ca
 
 | Étape | Nombre de Lycées |
 |---------------|----------------------:|
+| Avant jointure | 133 |
 | Après jointure | 132 |
 | Après suppression des valeurs manquantes | 129 |
 

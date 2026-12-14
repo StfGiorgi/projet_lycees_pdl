@@ -87,8 +87,11 @@ plt.title("IPS et taux de mentions")
 plt.xlabel("IPS")
 plt.ylabel("Taux de mentions (%)")
 plt.legend()
+# figtext utilise des coordonnées entre 0 et 1 : 0.01 = 1 % de la largeur ou de la hauteur de la figure
+plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
+
 plt.savefig("figures/nuage-ips-mentions.png")
-# plt.show()
+plt.show()
 
 
 # Tranches d'IPS
@@ -159,6 +162,9 @@ plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
 plt.title("Taux de mentions moyen par tranche d'IPS")
 plt.xticks(rotation=0)
+# figtext utilise des coordonnées entre 0 et 1 : 0.01 = 1 % de la largeur ou de la hauteur de la figure
+plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
+
 plt.savefig("figures/tranches-ips.png")
 plt.show()
 
