@@ -7,24 +7,24 @@ Existe-t-il des différences entre les lycées publics et les lycées privés so
 - Jeu de données IPS
 *Source : Ministère de l'Éducation nationale*
 
-Région : Pays de la Loire
-Année scolaire : 2024-2025
-Variables utilisées :
-uai,
-secteur,
+Région : Pays de la Loire\
+Année scolaire : 2024-2025\
+Variables utilisées :\
+uai,\
+secteur,\
 ips_voie_gt.
+
 
 - Jeu de données Résultats des lycées
 *Source : Ministère de l'Éducation nationale*
 
-Session du baccalauréat : 2025
-Variables utilisées :
-uai,
-taux_men_total,
+Session du baccalauréat : 2025\
+Variables utilisées :\
+uai,\
+taux_men_total,\
 va_men_total.
 
 *C:\projet_lycees_pdl\data\ips.csv*
-
 *C:\projet_lycees_pdl\data\resultats.csv*
 
 
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 ```
 ## Lancement
 ```bash
-python main.py
+uv run python main.py
 ```
 ## Préparation des données
 1. Filtrage des années
@@ -86,6 +86,7 @@ Résultat :
 | 110 à 125    |                 72   |     62.3 |
 | 125 à 140    |                 74.5 |     69.4 |
 | plus de 140  |                 81.5 |     85   |
+
 *Effectifs faibles à signaler pour certaines tranches d'IPS lorsque le nombre de lycées est réduit.*
 ## Effectifs
 | tranche      |   privé sous contrat |   public |
