@@ -97,7 +97,7 @@ Résultat :
 
 ## figures
 ![Nuage de points](figures/nuage-ips-mentions.png)
-
+![Figure en barres](figures/tranches-ips.png)
 
 ## Restitution
 En Pays de la Loire, pour les 129 lycées généraux et technologiques de la rentrée 2024‑2025 et de la session 2025 du baccalauréat, les lycées privés sous contrat présentent un IPS moyen de 126,1 contre 115,4 dans le public et un taux moyen de mentions de 73,0 % contre 61,1 % ; à IPS comparable, les écarts de taux de mentions varient selon les tranches d'IPS et sont compris entre -3,5 et +9,7 points, tandis que la valeur ajoutée moyenne est de -1,7 point dans le privé contre -4,1 points dans le public.
